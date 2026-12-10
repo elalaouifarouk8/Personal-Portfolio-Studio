@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Firebase Compat SDKs for Real-Time Likes & Views Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -99,32 +102,67 @@
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(147,51,234,0.22),transparent_48%)] pointer-events-none"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(6,78,59,0.28),transparent_50%)] pointer-events-none"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative">
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/40 text-emerald-300 text-xs font-bold">
-          <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>مساحتي الخاصة للإبداع والمشاريع</span>
-        </div>
-        <h2 id="hero-title" class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-          مرحباً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-purple-400 via-fuchsia-300 to-emerald-400">معرض أعمالي الشخصية</span>
-        </h2>
-        <p id="hero-bio" class="text-purple-200/80 text-sm sm:text-base leading-relaxed max-w-2xl">
-          هنا أشارك مشاريعي البرمجية، تصاميمي، وتجاربي التقنية الخاصة. مساحة منظمة لعرض كل ما أبدعه وأطوره بشغف.
-        </p>
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/40 text-emerald-300 text-xs font-bold">
+            <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>مساحتي الخاصة للإبداع والمشاريع</span>
+          </div>
+          <h2 id="hero-title" class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            مرحباً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-purple-400 via-fuchsia-300 to-emerald-400">معرض أعمالي الشخصية</span>
+          </h2>
+          <p id="hero-bio" class="text-purple-200/80 text-sm sm:text-base leading-relaxed max-w-2xl">
+            هنا أشارك مشاريعي البرمجية، تصاميمي، وتجاربي التقنية الخاصة. مساحة منظمة لعرض كل ما أبدعه وأطوره بشغف.
+          </p>
 
-        <!-- Quick Stats & Contact -->
-        <div class="pt-2 flex flex-wrap items-center gap-4">
-          <div class="px-4 py-2.5 rounded-2xl bg-[#161026]/90 border border-purple-800/50 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/40 text-emerald-400 flex items-center justify-center font-black" id="total-posts-count">0</div>
-            <div class="text-xs">
-              <div class="font-bold text-white">عمل منشور</div>
-              <div class="text-purple-300/70">محدث باستمرار</div>
+          <!-- Social Media Links Row -->
+          <div id="hero-socials" class="flex flex-wrap items-center gap-2.5 pt-1"></div>
+
+          <!-- Quick Stats & Contact -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <div class="px-4 py-2.5 rounded-2xl bg-[#161026]/90 border border-purple-800/50 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/40 text-emerald-400 flex items-center justify-center font-black" id="total-posts-count">0</div>
+              <div class="text-xs">
+                <div class="font-bold text-white">عمل منشور</div>
+                <div class="text-purple-300/70">محدث باستمرار</div>
+              </div>
+            </div>
+
+            <div class="px-4 py-2.5 rounded-2xl bg-[#161026]/90 border border-purple-800/50 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-950 border border-purple-700/40 text-purple-300 flex items-center justify-center font-black" id="total-likes-count">0</div>
+              <div class="text-xs">
+                <div class="font-bold text-white">إعجاب</div>
+                <div class="text-purple-300/70">تفاعل الزوار</div>
+              </div>
+            </div>
+
+            <a href="#projects-section" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-emerald-800 text-white hover:from-purple-500 hover:to-emerald-700 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-purple-900/40">
+              <span>تصفح الأعمال</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+
+            <a href="#contact-section" class="px-5 py-3 rounded-2xl bg-[#161026] hover:bg-purple-950/80 border border-purple-700/60 text-purple-100 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+              <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+              <span>تواصل معي</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Personal Avatar Card -->
+        <div class="shrink-0 mx-auto md:mx-0">
+          <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-3xl p-1.5 bg-gradient-to-br from-purple-500 via-fuchsia-500 to-emerald-600 shadow-2xl shadow-purple-900/40">
+            <img
+              id="hero-avatar-img"
+              src="https://placehold.co/400x400/1a1030/6ee7b7?text=My+Photo"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x400/1a1030/6ee7b7?text=My+Photo';"
+              alt="الصورة الشخصية"
+              class="w-full h-full object-cover rounded-[20px] bg-[#0d0918]"
+            />
+            <div class="absolute -bottom-3 right-4 px-3 py-1 rounded-full bg-[#161026] border border-emerald-600/50 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5 shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>متاح للمشاريع</span>
             </div>
           </div>
-
-          <a id="hero-contact-btn" href="#projects-section" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-emerald-800 text-white hover:from-purple-500 hover:to-emerald-700 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-purple-900/40">
-            <span>تصفح الأعمال</span>
-            <i data-lucide="arrow-down" class="w-4 h-4"></i>
-          </a>
         </div>
       </div>
     </div>
@@ -181,6 +219,48 @@
         إذا كنت صاحب الموقع، اضغط على زر <strong>"دخول المالك"</strong> في الأعلى لنشر أول عمل شخصي لك.
       </p>
     </div>
+
+    <!-- Owner Messages Inbox (Visible only when Owner is logged in) -->
+    <section id="owner-inbox-section" class="hidden pt-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="inbox" class="w-5 h-5 text-emerald-400"></i>
+          <span>رسائل الزوار الواردة إليك (<span id="inbox-count">0</span>)</span>
+        </h3>
+      </div>
+      <div id="inbox-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Direct Contact Me Form Section -->
+    <section id="contact-section" class="pt-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#171029] via-[#121a21] to-[#130d22] border border-purple-800/60 p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/90 border border-purple-700/50 text-purple-300 text-xs font-bold">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>تواصل مباشر</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-white">هل لديك فكرة مشروع أو استفسار؟</h3>
+            <p class="text-xs sm:text-sm text-purple-200/80 leading-relaxed">
+              أرسل لي رسالتك مباشرة من هنا وسأطلع عليها في لوحة التحكم الخاصة بي وأرد عليك في أقرب وقت.
+            </p>
+            <div id="contact-socials-box" class="flex flex-wrap gap-2.5 pt-2"></div>
+          </div>
+
+          <form onsubmit="submitVisitorMessage(event)" class="space-y-3 bg-[#0d0918]/80 p-5 rounded-2xl border border-purple-900/60">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="msg-sender-name" required placeholder="اسمك الكامل *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#161026] border border-purple-800/60 text-xs sm:text-sm text-white outline-none focus:border-emerald-500" />
+              <input type="text" id="msg-sender-contact" required placeholder="بريدك أو رقم واتساب *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#161026] border border-purple-800/60 text-xs sm:text-sm text-white outline-none focus:border-emerald-500" />
+            </div>
+            <textarea id="msg-sender-body" rows="3" required placeholder="اكتب رسالتك أو تفاصيل طلبك هنا... *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#161026] border border-purple-800/60 text-xs sm:text-sm text-white outline-none focus:border-emerald-500 resize-none"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 hover:opacity-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>إرسال الرسالة</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -321,35 +401,73 @@
   <!-- ====================================================================== -->
   <!-- MODAL 3: OWNER PROFILE & SETTINGS MODAL                                -->
   <!-- ====================================================================== -->
-  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-[#161026] border border-purple-800/60 p-6 space-y-4 shadow-2xl animate-fade">
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-[#161026] border border-purple-800/60 p-6 space-y-4 shadow-2xl animate-fade my-8">
       <div class="flex items-center justify-between border-b border-purple-900/50 pb-3">
-        <h3 class="font-bold text-base text-white">تخصيص ملفك الشخصي</h3>
+        <h3 class="font-bold text-base text-white">تخصيص ملفك الشخصي والنسخ الاحتياطي</h3>
         <button onclick="closeModal('profile-modal')" class="text-purple-300 hover:text-white p-1">✕</button>
       </div>
       <form onsubmit="saveProfile(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-purple-200 mb-1">اسمك أو اسم علامتك</label>
-          <input type="text" id="prof-name-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+          <label class="block text-xs font-bold text-purple-200 mb-1">صورتك الشخصية (رابط أو رفع من جهازك)</label>
+          <div class="flex gap-2">
+            <input type="text" id="prof-avatar-input" dir="ltr" placeholder="https://..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none focus:border-purple-500" />
+            <label class="px-3 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 text-xs font-bold cursor-pointer border border-emerald-700/50 shrink-0">
+              <span>📷 رفع صورتي</span>
+              <input type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden" />
+            </label>
+          </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-purple-200 mb-1">تخصصك (المسمى الوظيفي)</label>
-          <input type="text" id="prof-role-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">اسمك أو اسم علامتك</label>
+            <input type="text" id="prof-name-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">تخصصك (المسمى الوظيفي)</label>
+            <input type="text" id="prof-role-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-purple-200 mb-1">نبذة تعريفية تظهر في الواجهة</label>
-          <textarea id="prof-bio-input" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500 resize-none"></textarea>
+          <textarea id="prof-bio-input" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500 resize-none"></textarea>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-purple-200 mb-1">وسيلة تواصل (إيميل أو حساب إنستغرام/واتساب)</label>
-          <input type="text" id="prof-contact-input" placeholder="contact@myportfolio.com" class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">رابط Instagram</label>
+            <input type="url" id="prof-ig-input" dir="ltr" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">رابط GitHub / Behance</label>
+            <input type="url" id="prof-gh-input" dir="ltr" placeholder="https://github.com/..." class="w-full px-3 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">رابط LinkedIn</label>
+            <input type="url" id="prof-li-input" dir="ltr" placeholder="https://linkedin.com/in/..." class="w-full px-3 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">رابط WhatsApp أو إيميل</label>
+            <input type="text" id="prof-contact-input" dir="ltr" placeholder="https://wa.me/212..." class="w-full px-3 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-purple-200 mb-1">تغيير الرمز السري للمالك (اختياري)</label>
           <input type="text" id="prof-pass-input" dir="ltr" placeholder="اتركه فارغاً للإبقاء على الرمز الحالي" class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white font-mono outline-none focus:border-purple-500" />
         </div>
+
+        <!-- Backup Export / Import -->
+        <div class="pt-2 border-t border-purple-900/50 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="exportBackupData()" class="px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700/50 text-emerald-300 text-xs font-bold hover:bg-emerald-900">
+            ⬇️ تحميل نسخة احتياطية لأعمالي
+          </button>
+          <label class="px-3 py-1.5 rounded-xl bg-purple-950 border border-purple-700/50 text-purple-200 text-xs font-bold cursor-pointer hover:bg-purple-900">
+            <span>⬆️ استرجاع نسخة</span>
+            <input type="file" accept=".json" onchange="importBackupData(event)" class="hidden" />
+          </label>
+        </div>
+
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl bg-purple-950 text-purple-200 text-xs font-bold">إلغاء</button>
+          <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl bg-purple-950 text-purple-200 text-xs font-bold">إغاء</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 hover:opacity-95 text-white text-xs font-bold">حفظ التغييرات</button>
         </div>
       </form>
@@ -385,13 +503,45 @@
 
   <script>
     // ========================================================================
+    // FIREBASE REAL-TIME SYNC (REAL LIKES & VIEWS ACROSS ALL VISITORS)
+    // ========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBR_yfUgZ77KzJ_srKV4pq86L13hGhqOec",
+      authDomain: "nexus-ai-9f2c6.firebaseapp.com",
+      projectId: "nexus-ai-9f2c6",
+      storageBucket: "nexus-ai-9f2c6.firebasestorage.app",
+      messagingSenderId: "312645502726",
+      appId: "1:312645502726:web:c7eb177d5b8b6955fa4087"
+    };
+    let db = null;
+    try {
+      if (window.firebase) {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+      }
+    } catch (e) {
+      console.warn('Offline local mode active:', e);
+    }
+
+    // Unique Device Visitor ID so each real visitor can like once per post
+    let visitorId = localStorage.getItem('solo_portfolio_visitor_id');
+    if (!visitorId) {
+      visitorId = 'v_' + Math.random().toString(36).slice(2) + Date.now();
+      localStorage.setItem('solo_portfolio_visitor_id', visitorId);
+    }
+
+    // ========================================================================
     // APPLICATION STATE & IN-MEMORY + PERSISTENT STORAGE
     // ========================================================================
     const DEFAULT_PROFILE = {
       name: 'معرض أعمالي الشخصية',
       role: 'مطور ومبدع رقمي',
       bio: 'هنا أشارك مشاريعي البرمجية، تصاميمي، وتجاربي التقنية الخاصة. مساحة منظمة لعرض كل ما أبدعه وأطوره بشغف.',
-      contact: 'تواصل معي عبر البريد الإلكتروني',
+      avatar: 'https://placehold.co/400x400/1a1030/6ee7b7?text=My+Photo',
+      instagram: '',
+      github: '',
+      linkedin: '',
+      contact: 'contact@myportfolio.com',
       password: 'admin'
     };
 
@@ -403,7 +553,9 @@
         image: 'https://placehold.co/800x500/1e1035/c084fc?text=E-Commerce+Platform',
         link: 'https://example.com',
         description: 'تصميم وتطوير متجر إلكتروني متكامل سريع الاستجابة مع سلة مشتريات تفاعلية ولوحة إدارة للمنتجات.',
-        date: '10 ديسمبر 2026'
+        date: '10 ديسمبر 2026',
+        likes: 0,
+        views: 0
       },
       {
         id: 'post_2',
@@ -412,7 +564,9 @@
         image: 'https://placehold.co/800x500/063729/6ee7b7?text=Brand+Identity+Design',
         link: '',
         description: 'تصميم الشعار، نظام الألوان، والنماذج الأولية لواجهات المستخدم بأسلوب عصري وبسيط.',
-        date: '05 ديسمبر 2026'
+        date: '05 ديسمبر 2026',
+        likes: 0,
+        views: 0
       },
       {
         id: 'post_3',
@@ -421,14 +575,41 @@
         image: 'https://placehold.co/800x500/241242/34d399?text=AI+Analytics+Agent',
         link: 'https://example.com',
         description: 'تطوير أداة تعتمد على الذكاء الاصطناعي لتلخيص التقارير واستخراج الرسوم البيانية تلقائياً.',
-        date: '01 ديسمبر 2026'
+        date: '01 ديسمبر 2026',
+        likes: 0,
+        views: 0
       }
     ];
 
     let profile = JSON.parse(localStorage.getItem('solo_portfolio_profile')) || { ...DEFAULT_PROFILE };
     let posts = JSON.parse(localStorage.getItem('solo_portfolio_posts')) || [...DEFAULT_POSTS];
+    let inboxMessages = JSON.parse(localStorage.getItem('solo_portfolio_inbox')) || [];
+    let likedPostIds = JSON.parse(localStorage.getItem('solo_portfolio_liked')) || [];
     let isOwnerLoggedIn = sessionStorage.getItem('solo_portfolio_owner') === 'true';
     let currentFilter = 'all';
+
+    // Real-time listener for live likes & views from Firebase Firestore
+    function syncRealMetricsFromCloud() {
+      if (!db) return;
+      db.collection('solo_portfolio_metrics').onSnapshot((snap) => {
+        const cloudMetrics = {};
+        snap.forEach((docSnap) => {
+          cloudMetrics[docSnap.id] = docSnap.data();
+        });
+        posts = posts.map((p) => {
+          const m = cloudMetrics[p.id];
+          if (!m) return p;
+          const likersList = Array.isArray(m.likers) ? m.likers : [];
+          return {
+            ...p,
+            likes: likersList.length,
+            views: Number(m.views) || p.views || 0
+          };
+        });
+        localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+        renderPosts();
+      });
+    }
 
     // Initialize App on Load
     window.onload = () => {
@@ -436,6 +617,8 @@
       applyProfileUI();
       updateOwnerUI();
       renderPosts();
+      renderInbox();
+      syncRealMetricsFromCloud();
       lucide.createIcons();
     };
 
@@ -457,6 +640,61 @@
       document.getElementById('hero-bio').textContent = profile.bio;
       document.getElementById('footer-owner-name').textContent = profile.name;
       document.getElementById('footer-contact-text').textContent = profile.contact || '';
+
+      const avatarImg = document.getElementById('hero-avatar-img');
+      if (avatarImg && profile.avatar) {
+        avatarImg.src = profile.avatar;
+      }
+
+      const socials = [
+        { url: profile.instagram, label: 'Instagram', icon: 'instagram' },
+        { url: profile.github, label: 'GitHub', icon: 'github' },
+        { url: profile.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+        { url: profile.contact && profile.contact.startsWith('http') ? profile.contact : '', label: 'WhatsApp', icon: 'message-circle' }
+      ].filter((s) => s.url && s.url.trim());
+
+      const socialHtml = socials
+        .map(
+          (s) =>
+            `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#161026] hover:bg-purple-900/60 border border-purple-800/60 text-xs font-bold text-purple-200 transition"><i data-lucide="${s.icon}" class="w-3.5 h-3.5 text-emerald-400"></i><span>${s.label}</span></a>`
+        )
+        .join('');
+
+      document.getElementById('hero-socials').innerHTML = socialHtml;
+      document.getElementById('contact-socials-box').innerHTML = socialHtml;
+      lucide.createIcons();
+    }
+
+    function updateOwnerUI() {
+      const badge = document.getElementById('admin-badge');
+      const postBtn = document.getElementById('btn-open-post-modal');
+      const profBtn = document.getElementById('btn-open-profile-modal');
+      const inboxSec = document.getElementById('owner-inbox-section');
+      const lockText = document.getElementById('lock-text');
+      const lockIcon = document.getElementById('lock-icon');
+
+      if (isOwnerLoggedIn) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        postBtn.classList.remove('hidden');
+        postBtn.classList.add('flex');
+        profBtn.classList.remove('hidden');
+        inboxSec.classList.remove('hidden');
+        lockText.textContent = 'خروج المالك';
+        lockIcon.setAttribute('data-lucide', 'unlock');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        postBtn.classList.add('hidden');
+        postBtn.classList.remove('flex');
+        profBtn.classList.add('hidden');
+        inboxSec.classList.add('hidden');
+        lockText.textContent = 'دخول المالك';
+        lockIcon.setAttribute('data-lucide', 'lock');
+      }
+      lucide.createIcons();
+      renderPosts();
+      renderInbox();
     }
 
     function updateOwnerUI() {
@@ -534,6 +772,8 @@
       const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
 
       document.getElementById('total-posts-count').textContent = posts.length;
+      const totalLikes = posts.reduce((sum, item) => sum + (Number(item.likes) || 0), 0);
+      document.getElementById('total-likes-count').textContent = totalLikes;
 
       const filtered = posts.filter((p) => {
         const matchesCat = currentFilter === 'all' || p.category === currentFilter;
@@ -555,6 +795,7 @@
       filtered.forEach((post) => {
         const fallbackImg = `https://placehold.co/800x500/1e1035/6ee7b7?text=${encodeURIComponent(post.title)}`;
         const imgSrc = post.image && post.image.trim() ? post.image : fallbackImg;
+        const isLiked = likedPostIds.includes(post.id);
 
         const card = document.createElement('article');
         card.className = 'card-hover rounded-2xl bg-[#161026]/95 border border-purple-900/60 hover:border-emerald-600/50 overflow-hidden flex flex-col justify-between shadow-xl animate-fade';
@@ -576,6 +817,7 @@
             <div class="p-5 space-y-2.5">
               <div class="flex items-center justify-between text-[11px] text-purple-300/60">
                 <span>${escapeHtml(post.date || '')}</span>
+                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> ${post.views || 0}</span>
               </div>
               <h3 onclick="openViewModal('${post.id}')" class="font-extrabold text-base sm:text-lg text-white hover:text-purple-300 cursor-pointer transition line-clamp-1">
                 ${escapeHtml(post.title)}
@@ -587,10 +829,16 @@
           </div>
 
           <div class="px-5 py-3.5 border-t border-purple-900/50 flex items-center justify-between gap-2 bg-[#0f0b1c]/80">
-            <button onclick="openViewModal('${post.id}')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition">
-              <span>عرض التفاصيل</span>
-              <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
-            </button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleLikePost('${post.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition ${isLiked ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-purple-950/80 text-purple-200 hover:text-rose-300'}">
+                <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-rose-400' : ''}"></i>
+                <span>${post.likes || 0}</span>
+              </button>
+              <button onclick="openViewModal('${post.id}')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition">
+                <span>التفاصيل</span>
+                <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
 
             ${
               isOwnerLoggedIn
@@ -617,81 +865,30 @@
       lucide.createIcons();
     }
 
-    // Create / Edit Post Logic
-    function openPostModal() {
-      document.getElementById('post-modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i><span>نشر عمل شخصي جديد</span>`;
-      document.getElementById('post-id-input').value = '';
-      document.getElementById('post-title-input').value = '';
-      document.getElementById('post-category-input').value = 'مواقع وتطبيقات';
-      document.getElementById('post-link-input').value = '';
-      document.getElementById('post-image-input').value = '';
-      document.getElementById('post-desc-input').value = '';
-      openModal('post-modal');
-      lucide.createIcons();
-    }
-
-    function editPost(id) {
-      const post = posts.find((p) => p.id === id);
-      if (!post) return;
-      document.getElementById('post-modal-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-purple-400"></i><span>تعديل العمل</span>`;
-      document.getElementById('post-id-input').value = post.id;
-      document.getElementById('post-title-input').value = post.title;
-      document.getElementById('post-category-input').value = post.category;
-      document.getElementById('post-link-input').value = post.link || '';
-      document.getElementById('post-image-input').value = post.image || '';
-      document.getElementById('post-desc-input').value = post.description;
-      openModal('post-modal');
-      lucide.createIcons();
-    }
-
-    function handleLocalImageUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById('post-image-input').value = reader.result;
-        showToast('تم تحميل الصورة بنجاح');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function savePost(e) {
-      e.preventDefault();
-      if (!isOwnerLoggedIn) return;
-
-      const id = document.getElementById('post-id-input').value;
-      const title = document.getElementById('post-title-input').value.trim();
-      const category = document.getElementById('post-category-input').value;
-      const link = document.getElementById('post-link-input').value.trim();
-      const image = document.getElementById('post-image-input').value.trim();
-      const description = document.getElementById('post-desc-input').value.trim();
-
-      const today = new Date().toLocaleDateString('ar-MA', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-
-      if (id) {
-        posts = posts.map((p) =>
-          p.id === id ? { ...p, title, category, link, image, description } : p
-        );
-        showToast('تم تحديث العمل بنجاح');
+    function toggleLikePost(id) {
+      const already = likedPostIds.includes(id);
+      if (already) {
+        likedPostIds = likedPostIds.filter((x) => x !== id);
+        posts = posts.map((p) => (p.id === id ? { ...p, likes: Math.max(0, (p.likes || 1) - 1) } : p));
+        if (db && window.firebase) {
+          db.collection('solo_portfolio_metrics').doc(id).set(
+            { likers: firebase.firestore.FieldValue.arrayRemove(visitorId) },
+            { merge: true }
+          ).catch(() => {});
+        }
       } else {
-        posts.unshift({
-          id: 'post_' + Date.now(),
-          title,
-          category,
-          link,
-          image,
-          description,
-          date: today
-        });
-        showToast('تم نشر عملك الجديد بنجاح!');
+        likedPostIds.push(id);
+        posts = posts.map((p) => (p.id === id ? { ...p, likes: (p.likes || 0) + 1 } : p));
+        if (db && window.firebase) {
+          db.collection('solo_portfolio_metrics').doc(id).set(
+            { likers: firebase.firestore.FieldValue.arrayUnion(visitorId) },
+            { merge: true }
+          ).catch(() => {});
+        }
+        showToast('شكراً لإعجابك الحقيقي بالعمل!');
       }
-
+      localStorage.setItem('solo_portfolio_liked', JSON.stringify(likedPostIds));
       localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
-      closeModal('post-modal');
       renderPosts();
     }
 
@@ -746,24 +943,288 @@
         linkBtn.classList.remove('hidden');
         linkBtn.classList.add('inline-flex');
       } else {
+        posts.unshift({
+          id: 'post_' + Date.now(),
+          title,
+          category,
+          link,
+          image,
+          description,
+          date: today,
+          likes: 0,
+          views: 1
+        });
+        showToast('تم نشر عملك الجديد بنجاح!');
+      }
+
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      closeModal('post-modal');
+      renderPosts();
+    }
+
+    function deletePost(id) {
+      if (!isOwnerLoggedIn) return;
+      posts = posts.filter((p) => p.id !== id);
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      renderPosts();
+      showToast('تم حذف العمل من المعرض', 'error');
+    }
+
+    // Profile Settings Logic
+    function openProfileModal() {
+      document.getElementById('prof-avatar-input').value = profile.avatar || '';
+      document.getElementById('prof-name-input').value = profile.name;
+      document.getElementById('prof-role-input').value = profile.role;
+      document.getElementById('prof-bio-input').value = profile.bio;
+      document.getElementById('prof-ig-input').value = profile.instagram || '';
+      document.getElementById('prof-gh-input').value = profile.github || '';
+      document.getElementById('prof-li-input').value = profile.linkedin || '';
+      document.getElementById('prof-contact-input').value = profile.contact || '';
+      document.getElementById('prof-pass-input').value = '';
+      openModal('profile-modal');
+    }
+
+    function handleAvatarUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('prof-avatar-input').value = reader.result;
+        showToast('تم تجهيز صورتك الشخصية، اضغط حفظ التغييرات');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      if (!isOwnerLoggedIn) return;
+      profile.avatar = document.getElementById('prof-avatar-input').value.trim();
+      profile.name = document.getElementById('prof-name-input').value.trim();
+      profile.role = document.getElementById('prof-role-input').value.trim();
+      profile.bio = document.getElementById('prof-bio-input').value.trim();
+      profile.instagram = document.getElementById('prof-ig-input').value.trim();
+      profile.github = document.getElementById('prof-gh-input').value.trim();
+      profile.linkedin = document.getElementById('prof-li-input').value.trim();
+      profile.contact = document.getElementById('prof-contact-input').value.trim();
+      const newPass = document.getElementById('prof-pass-input').value.trim();
+      if (newPass) profile.password = newPass;
+
+      localStorage.setItem('solo_portfolio_profile', JSON.stringify(profile));
+      applyProfileUI();
+      closeModal('profile-modal');
+      showToast('تم تحديث بيانات ملفك الشخصي');
+    }
+
+    // Visitor Contact Messages & Owner Inbox
+    function submitVisitorMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('msg-sender-name').value.trim();
+      const contact = document.getElementById('msg-sender-contact').value.trim();
+      const body = document.getElementById('msg-sender-body').value.trim();
+      if (!name || !contact || !body) return;
+
+      inboxMessages.unshift({
+        id: 'msg_' + Date.now(),
+        name,
+        contact,
+        body,
+        date: new Date().toLocaleDateString('ar-MA', { year: 'numeric', month: 'short', day: 'numeric' })
+      });
+      localStorage.setItem('solo_portfolio_inbox', JSON.stringify(inboxMessages));
+      e.target.reset();
+      renderInbox();
+      showToast('تم إرسال رسالتك إلى صاحب الموقع بنجاح!');
+    }
+
+    function renderInbox() {
+      const list = document.getElementById('inbox-list');
+      const countEl = document.getElementById('inbox-count');
+      if (!list || !countEl) return;
+      countEl.textContent = inboxMessages.length;
+
+      if (inboxMessages.length === 0) {
+        list.innerHTML = `<div class="col-span-full p-5 rounded-2xl bg-[#161026]/60 border border-purple-900/50 text-xs text-purple-300/70">لا توجد رسائل جديدة من الزوار حالياً.</div>`;
+        return;
+      }
+
+      list.innerHTML = inboxMessages
+        .map(
+          (m) => `
+          <div class="p-4 rounded-2xl bg-[#161026] border border-purple-800/60 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-white">${escapeHtml(m.name)}</span>
+              <button onclick="deleteInboxMessage('${m.id}')" class="text-xs text-rose-400 hover:text-rose-300">حذف ✕</button>
+            </div>
+            <div class="text-xs text-emerald-400 font-mono">${escapeHtml(m.contact)} • ${escapeHtml(m.date)}</div>
+            <p class="text-xs text-purple-200/85 leading-relaxed whitespace-pre-wrap">${escapeHtml(m.body)}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    function deleteInboxMessage(id) {
+      inboxMessages = inboxMessages.filter((m) => m.id !== id);
+      localStorage.setItem('solo_portfolio_inbox', JSON.stringify(inboxMessages));
+      renderInbox();
+      showToast('تم حذف الرسالة');
+    }
+
+    // Export & Import JSON Backup
+    function exportBackupData() {
+      const backup = JSON.stringify({ profile, posts }, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
+      a.download = 'my-portfolio-backup.json';
+      a.click();
+      showToast('تم تحميل النسخة الاحتياطية بنجاح');
+    }
+
+    function importBackupData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.profile) profile = parsed.profile;
+          if (Array.isArray(parsed.posts)) posts = parsed.posts;
+          localStorage.setItem('solo_portfolio_profile', JSON.stringify(profile));
+          localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+          applyProfileUI();
+          renderPosts();
+          closeModal('profile-modal');
+          showToast('تم استرجاع جميع أعمالك وبياناتك بنجاح!');
+        } catch {
+          showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Details View Modal
+    function openViewModal(id) {
+      const post = posts.find((p) => p.id === id);
+      if (!post) return;
+      post.views = (post.views || 0) + 1;
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      if (db && window.firebase) {
+        db.collection('solo_portfolio_metrics').doc(id).set(
+          { views: firebase.firestore.FieldValue.increment(1) },
+          { merge: true }
+        ).catch(() => {});
+      }
+      renderPosts();
+
+      const fallbackImg = `https://placehold.co/800x500/1e1035/6ee7b7?text=${encodeURIComponent(post.title)}`;
+      document.getElementById('view-modal-img').src = post.image && post.image.trim() ? post.image : fallbackImg;
+      document.getElementById('view-modal-cat').textContent = post.category;
+      document.getElementById('view-modal-title').textContent = post.title;
+      document.getElementById('view-modal-date').textContent = post.date || '';
+      document.getElementById('view-modal-desc').textContent = post.description;
+
+      const linkBtn = document.getElementById('view-modal-link');
+      if (post.link) {
+        linkBtn.href = post.link;
+        linkBtn.classList.remove('hidden');
+        linkBtn.classList.add('inline-flex');
+      } else {
         linkBtn.classList.add('hidden');
         linkBtn.classList.remove('inline-flex');
       }
-
       openModal('view-modal');
+    }
+
+    // Create & Edit Post Modal Logic
+    function openPostModal() {
+      if (!isOwnerLoggedIn) return;
+      document.getElementById('post-modal-title').innerHTML =
+        '<i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i><span>نشر عمل شخصي جديد</span>';
+      document.getElementById('post-id-input').value = '';
+      document.getElementById('post-title-input').value = '';
+      document.getElementById('post-category-input').value = 'مواقع وتطبيقات';
+      document.getElementById('post-link-input').value = '';
+      document.getElementById('post-image-input').value = '';
+      document.getElementById('post-desc-input').value = '';
+      openModal('post-modal');
       lucide.createIcons();
     }
 
+    function editPost(id) {
+      if (!isOwnerLoggedIn) return;
+      const post = posts.find((p) => p.id === id);
+      if (!post) return;
+      document.getElementById('post-modal-title').innerHTML =
+        '<i data-lucide="edit-3" class="w-5 h-5 text-emerald-400"></i><span>تعديل العمل</span>';
+      document.getElementById('post-id-input').value = post.id;
+      document.getElementById('post-title-input').value = post.title;
+      document.getElementById('post-category-input').value = post.category;
+      document.getElementById('post-link-input').value = post.link || '';
+      document.getElementById('post-image-input').value = post.image || '';
+      document.getElementById('post-desc-input').value = post.description;
+      openModal('post-modal');
+      lucide.createIcons();
+    }
+
+    function handleLocalImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('post-image-input').value = reader.result;
+        showToast('تم تحميل الصورة من جهازك بنجاح');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function savePost(e) {
+      e.preventDefault();
+      if (!isOwnerLoggedIn) return;
+      const id = document.getElementById('post-id-input').value.trim();
+      const title = document.getElementById('post-title-input').value.trim();
+      const category = document.getElementById('post-category-input').value;
+      const link = document.getElementById('post-link-input').value.trim();
+      const image = document.getElementById('post-image-input').value.trim();
+      const description = document.getElementById('post-desc-input').value.trim();
+      const today = new Date().toLocaleDateString('ar-MA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      if (id) {
+        posts = posts.map((p) =>
+          p.id === id ? { ...p, title, category, link, image, description } : p
+        );
+        showToast('تم تحديث العمل بنجاح');
+      } else {
+        posts.unshift({
+          id: 'post_' + Date.now(),
+          title,
+          category,
+          link,
+          image,
+          description,
+          date: today,
+          likes: 0,
+          views: 0
+        });
+        showToast('تم نشر عملك الجديد بنجاح!');
+      }
+
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      closeModal('post-modal');
+      renderPosts();
+    }
+
+    // Modal Utilities & XSS Escape
     function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
     }
 
     function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
     }
 
     function escapeHtml(str) {
@@ -771,7 +1232,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
   </script>
 </body>
