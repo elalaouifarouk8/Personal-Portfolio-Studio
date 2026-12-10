@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض أعمالي الشخصية | Personal Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .glass {
+      background: rgba(18, 12, 31, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -15px rgba(139, 92, 246, 0.25);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.4s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#0d0918] text-purple-50 min-h-screen flex flex-col selection:bg-purple-500/35 selection:text-purple-200">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass border-b border-purple-900/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand / Owner Name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 via-violet-700 to-emerald-900 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-purple-700/30 border border-purple-400/20 group-hover:scale-105 transition">
+          <span id="nav-avatar-letter">م</span>
+        </div>
+        <div>
+          <h1 id="nav-owner-name" class="font-extrabold text-base sm:text-lg tracking-tight text-white">معرض أعمالي</h1>
+          <p id="nav-owner-role" class="text-[11px] text-emerald-400 font-semibold">مطور ومبدع رقمي</p>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Admin Status Badge (Shown when logged in as owner) -->
+        <span id="admin-badge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-600/50 text-emerald-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>وضع المالك مفعل</span>
+        </span>
+
+        <!-- Add New Post Button (Visible only to owner) -->
+        <button id="btn-open-post-modal" onclick="openPostModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 hover:from-purple-500 hover:to-emerald-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-700/25 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>نشر عمل جديد</span>
+        </button>
+
+        <!-- Edit Profile Button (Visible only to owner) -->
+        <button id="btn-open-profile-modal" onclick="openProfileModal()" class="hidden p-2 rounded-xl bg-[#1a132c] hover:bg-purple-900/60 text-purple-200 border border-purple-800/60 transition" title="تعديل معلوماتي الشخصية">
+          <i data-lucide="user-cog" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Owner Lock / Unlock Button -->
+        <button id="btn-owner-auth" onclick="handleOwnerAuthClick()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#171028] hover:bg-purple-950/80 border border-purple-800/60 text-xs sm:text-sm font-bold text-purple-200 transition">
+          <i id="lock-icon" data-lucide="lock" class="w-4 h-4 text-purple-400"></i>
+          <span id="lock-text">دخول المالك</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-purple-900/40 bg-gradient-to-b from-[#170f2b] via-[#0f1618] to-[#0d0918]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(147,51,234,0.22),transparent_48%)] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(6,78,59,0.28),transparent_50%)] pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/40 text-emerald-300 text-xs font-bold">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>مساحتي الخاصة للإبداع والمشاريع</span>
+        </div>
+        <h2 id="hero-title" class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          مرحباً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-purple-400 via-fuchsia-300 to-emerald-400">معرض أعمالي الشخصية</span>
+        </h2>
+        <p id="hero-bio" class="text-purple-200/80 text-sm sm:text-base leading-relaxed max-w-2xl">
+          هنا أشارك مشاريعي البرمجية، تصاميمي، وتجاربي التقنية الخاصة. مساحة منظمة لعرض كل ما أبدعه وأطوره بشغف.
+        </p>
+
+        <!-- Quick Stats & Contact -->
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <div class="px-4 py-2.5 rounded-2xl bg-[#161026]/90 border border-purple-800/50 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/40 text-emerald-400 flex items-center justify-center font-black" id="total-posts-count">0</div>
+            <div class="text-xs">
+              <div class="font-bold text-white">عمل منشور</div>
+              <div class="text-purple-300/70">محدث باستمرار</div>
+            </div>
+          </div>
+
+          <a id="hero-contact-btn" href="#projects-section" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-emerald-800 text-white hover:from-purple-500 hover:to-emerald-700 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-purple-900/40">
+            <span>تصفح الأعمال</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Portfolio Showcase -->
+  <main id="projects-section" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Filter & Search Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Category Pills -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button onclick="setFilter('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-emerald-800 text-white transition shrink-0 shadow">
+          الكل
+        </button>
+        <button onclick="setFilter('مواقع وتطبيقات')" data-cat="مواقع وتطبيقات" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#161026] text-purple-200 border border-purple-900/60 hover:border-purple-600 transition shrink-0">
+          مواقع وتطبيقات
+        </button>
+        <button onclick="setFilter('تصميم وجرافيك')" data-cat="تصميم وجرافيك" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#161026] text-purple-200 border border-purple-900/60 hover:border-purple-600 transition shrink-0">
+          تصميم وجرافيك
+        </button>
+        <button onclick="setFilter('ذكاء اصطناعي')" data-cat="ذكاء اصطناعي" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#161026] text-purple-200 border border-purple-900/60 hover:border-purple-600 transition shrink-0">
+          ذكاء اصطناعي
+        </button>
+        <button onclick="setFilter('أخرى')" data-cat="أخرى" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#161026] text-purple-200 border border-purple-900/60 hover:border-purple-600 transition shrink-0">
+          أخرى
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full sm:w-64">
+        <i data-lucide="search" class="w-4 h-4 text-purple-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="renderPosts()"
+          placeholder="ابحث في أعمالي..."
+          class="w-full pr-10 pl-4 py-2 rounded-xl bg-[#161026] border border-purple-900/60 text-xs sm:text-sm text-white placeholder-purple-400/60 outline-none focus:border-purple-500 transition"
+        />
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-16 text-center space-y-3 border border-dashed border-purple-800/60 rounded-3xl bg-[#150f24]/60">
+      <div class="w-14 h-14 rounded-2xl bg-purple-950/80 text-emerald-400 flex items-center justify-center mx-auto">
+        <i data-lucide="folder-open" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-bold text-lg text-white">لا توجد أعمال مطابقة حالياً</h3>
+      <p class="text-xs text-purple-300/70 max-w-md mx-auto">
+        إذا كنت صاحب الموقع، اضغط على زر <strong>"دخول المالك"</strong> في الأعلى لنشر أول عمل شخصي لك.
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-purple-900/40 py-6 mt-12 bg-[#0a0714]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-300/70">
+      <div>© <span id="footer-year"></span> <span id="footer-owner-name" class="text-purple-100 font-bold">معرض أعمالي</span> — جميع الحقوق محفوظة.</div>
+      <div class="flex items-center gap-4">
+        <span id="footer-contact-text" class="text-emerald-400 font-semibold"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: OWNER LOGIN MODAL (PASSWORD: admin)                           -->
+  <!-- ====================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#161026] border border-purple-800/60 p-6 space-y-4 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2 text-white">
+          <i data-lucide="shield-check" class="w-5 h-5 text-purple-400"></i>
+          <span>تسجيل دخول صاحب الموقع</span>
+        </h3>
+        <button onclick="closeModal('auth-modal')" class="text-purple-300 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-purple-200/75 leading-relaxed">
+        أدخل الرمز السري الخاص بك للنشر والتعديل على أعمالك الشخصية (الرمز الافتراضي: <code class="text-emerald-300 font-mono">admin</code>).
+      </p>
+      <form onsubmit="submitOwnerLogin(event)" class="space-y-3">
+        <input
+          type="password"
+          id="owner-password-input"
+          dir="ltr"
+          required
+          placeholder="أدخل الرمز السري..."
+          class="w-full px-4 py-2.5 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white font-mono outline-none focus:border-purple-500"
+        />
+        <p id="auth-error-msg" class="hidden text-xs text-rose-400 font-semibold"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 hover:opacity-95 text-white font-bold text-sm transition">
+          فتح لوحة النشر
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: CREATE / EDIT WORK POST MODAL                                 -->
+  <!-- ====================================================================== -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-[#161026] border border-purple-800/60 p-6 space-y-4 shadow-2xl animate-fade my-8">
+      <div class="flex items-center justify-between border-b border-purple-900/50 pb-3">
+        <h3 id="post-modal-title" class="font-bold text-base text-white flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i>
+          <span>نشر عمل شخصي جديد</span>
+        </h3>
+        <button onclick="closeModal('post-modal')" class="text-purple-300 hover:text-white p-1">✕</button>
+      </div>
+
+      <form onsubmit="savePost(event)" class="space-y-3.5">
+        <input type="hidden" id="post-id-input" />
+
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">عنوان العمل / المشروع *</label>
+          <input
+            type="text"
+            id="post-title-input"
+            required
+            placeholder="مثلاً: تطبيق إدارة المهام الذكي"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">التصنيف *</label>
+            <select
+              id="post-category-input"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500"
+            >
+              <option value="مواقع وتطبيقات">مواقع وتطبيقات</option>
+              <option value="تصميم وجرافيك">تصميم وجرافيك</option>
+              <option value="ذكاء اصطناعي">ذكاء اصطناعي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-purple-200 mb-1">رابط المعاينة أو المشروع (اختياري)</label>
+            <input
+              type="url"
+              id="post-link-input"
+              dir="ltr"
+              placeholder="https://example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">صورة العمل (رابط صورة أو رفع من جهازك)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              id="post-image-input"
+              dir="ltr"
+              placeholder="https://... أو اختر صورة من جهازك"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-xs text-white outline-none focus:border-purple-500"
+            />
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 text-xs font-bold cursor-pointer text-center shrink-0 border border-emerald-700/50">
+              <span>📁 رفع صورة</span>
+              <input type="file" accept="image/*" onchange="handleLocalImageUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">وصف العمل والتفاصيل *</label>
+          <textarea
+            id="post-desc-input"
+            rows="4"
+            required
+            placeholder="اشرح فكرة العمل، التقنيات المستعملة، وما يميزه..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500 resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('post-modal')" class="px-4 py-2 rounded-xl bg-purple-950 text-purple-200 text-xs font-bold hover:bg-purple-900">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 text-white text-xs font-bold hover:opacity-95 shadow-lg">
+            حفظ ونشر العمل
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 3: OWNER PROFILE & SETTINGS MODAL                                -->
+  <!-- ====================================================================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#161026] border border-purple-800/60 p-6 space-y-4 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between border-b border-purple-900/50 pb-3">
+        <h3 class="font-bold text-base text-white">تخصيص ملفك الشخصي</h3>
+        <button onclick="closeModal('profile-modal')" class="text-purple-300 hover:text-white p-1">✕</button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">اسمك أو اسم علامتك</label>
+          <input type="text" id="prof-name-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">تخصصك (المسمى الوظيفي)</label>
+          <input type="text" id="prof-role-input" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">نبذة تعريفية تظهر في الواجهة</label>
+          <textarea id="prof-bio-input" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500 resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">وسيلة تواصل (إيميل أو حساب إنستغرام/واتساب)</label>
+          <input type="text" id="prof-contact-input" placeholder="contact@myportfolio.com" class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-purple-200 mb-1">تغيير الرمز السري للمالك (اختياري)</label>
+          <input type="text" id="prof-pass-input" dir="ltr" placeholder="اتركه فارغاً للإبقاء على الرمز الحالي" class="w-full px-3.5 py-2 rounded-xl bg-[#0d0918] border border-purple-800/60 text-sm text-white font-mono outline-none focus:border-purple-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl bg-purple-950 text-purple-200 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 hover:opacity-95 text-white text-xs font-bold">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 4: PROJECT DETAILS PREVIEW MODAL                                 -->
+  <!-- ====================================================================== -->
+  <div id="view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#161026] border border-purple-800/60 overflow-hidden shadow-2xl animate-fade">
+      <div class="relative">
+        <img id="view-modal-img" src="" alt="صورة العمل" class="w-full h-64 sm:h-80 object-cover bg-[#0d0918]" />
+        <button onclick="closeModal('view-modal')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-[#0d0918]/85 text-white hover:bg-rose-600 flex items-center justify-center font-bold transition">✕</button>
+        <span id="view-modal-cat" class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold shadow"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="view-modal-title" class="text-xl sm:text-2xl font-black text-white"></h3>
+          <span id="view-modal-date" class="text-xs text-purple-300/70"></span>
+        </div>
+        <p id="view-modal-desc" class="text-sm text-purple-100/85 leading-relaxed whitespace-pre-wrap"></p>
+        <div class="pt-3 border-t border-purple-900/50 flex items-center justify-between">
+          <a id="view-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-800 text-white text-xs sm:text-sm font-bold hover:opacity-95 transition">
+            <span>زيارة الرابط المباشر</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <button onclick="closeModal('view-modal')" class="px-4 py-2 rounded-xl bg-purple-950 text-purple-200 text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================================
+    // APPLICATION STATE & IN-MEMORY + PERSISTENT STORAGE
+    // ========================================================================
+    const DEFAULT_PROFILE = {
+      name: 'معرض أعمالي الشخصية',
+      role: 'مطور ومبدع رقمي',
+      bio: 'هنا أشارك مشاريعي البرمجية، تصاميمي، وتجاربي التقنية الخاصة. مساحة منظمة لعرض كل ما أبدعه وأطوره بشغف.',
+      contact: 'تواصل معي عبر البريد الإلكتروني',
+      password: 'admin'
+    };
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'post_1',
+        title: 'منصة تجارة إلكترونية عصرية',
+        category: 'مواقع وتطبيقات',
+        image: 'https://placehold.co/800x500/1e1035/c084fc?text=E-Commerce+Platform',
+        link: 'https://example.com',
+        description: 'تصميم وتطوير متجر إلكتروني متكامل سريع الاستجابة مع سلة مشتريات تفاعلية ولوحة إدارة للمنتجات.',
+        date: '10 ديسمبر 2026'
+      },
+      {
+        id: 'post_2',
+        title: 'هوية بصرية متكاملة لعلامة تقنية',
+        category: 'تصميم وجرافيك',
+        image: 'https://placehold.co/800x500/063729/6ee7b7?text=Brand+Identity+Design',
+        link: '',
+        description: 'تصميم الشعار، نظام الألوان، والنماذج الأولية لواجهات المستخدم بأسلوب عصري وبسيط.',
+        date: '05 ديسمبر 2026'
+      },
+      {
+        id: 'post_3',
+        title: 'مساعد ذكي لتحليل البيانات',
+        category: 'ذكاء اصطناعي',
+        image: 'https://placehold.co/800x500/241242/34d399?text=AI+Analytics+Agent',
+        link: 'https://example.com',
+        description: 'تطوير أداة تعتمد على الذكاء الاصطناعي لتلخيص التقارير واستخراج الرسوم البيانية تلقائياً.',
+        date: '01 ديسمبر 2026'
+      }
+    ];
+
+    let profile = JSON.parse(localStorage.getItem('solo_portfolio_profile')) || { ...DEFAULT_PROFILE };
+    let posts = JSON.parse(localStorage.getItem('solo_portfolio_posts')) || [...DEFAULT_POSTS];
+    let isOwnerLoggedIn = sessionStorage.getItem('solo_portfolio_owner') === 'true';
+    let currentFilter = 'all';
+
+    // Initialize App on Load
+    window.onload = () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      applyProfileUI();
+      updateOwnerUI();
+      renderPosts();
+      lucide.createIcons();
+    };
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'border-rose-500/50 text-rose-200' : 'border-emerald-500/50 text-emerald-200';
+      el.className = `px-4 py-3 rounded-xl bg-[#161026]/95 border ${color} text-xs font-bold shadow-2xl animate-fade`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function applyProfileUI() {
+      document.getElementById('nav-owner-name').textContent = profile.name;
+      document.getElementById('nav-owner-role').textContent = profile.role;
+      document.getElementById('nav-avatar-letter').textContent = (profile.name || 'م').trim()[0];
+      document.getElementById('hero-title').innerHTML = `مرحباً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-purple-400 via-fuchsia-300 to-emerald-400">${escapeHtml(profile.name)}</span>`;
+      document.getElementById('hero-bio').textContent = profile.bio;
+      document.getElementById('footer-owner-name').textContent = profile.name;
+      document.getElementById('footer-contact-text').textContent = profile.contact || '';
+    }
+
+    function updateOwnerUI() {
+      const badge = document.getElementById('admin-badge');
+      const postBtn = document.getElementById('btn-open-post-modal');
+      const profBtn = document.getElementById('btn-open-profile-modal');
+      const lockText = document.getElementById('lock-text');
+      const lockIcon = document.getElementById('lock-icon');
+
+      if (isOwnerLoggedIn) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        postBtn.classList.remove('hidden');
+        postBtn.classList.add('flex');
+        profBtn.classList.remove('hidden');
+        lockText.textContent = 'خروج المالك';
+        lockIcon.setAttribute('data-lucide', 'unlock');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        postBtn.classList.add('hidden');
+        postBtn.classList.remove('flex');
+        profBtn.classList.add('hidden');
+        lockText.textContent = 'دخول المالك';
+        lockIcon.setAttribute('data-lucide', 'lock');
+      }
+      lucide.createIcons();
+      renderPosts();
+    }
+
+    function handleOwnerAuthClick() {
+      if (isOwnerLoggedIn) {
+        isOwnerLoggedIn = false;
+        sessionStorage.removeItem('solo_portfolio_owner');
+        updateOwnerUI();
+        showToast('تم قفل وضع المالك — الموقع الآن في وضع العرض للزوار');
+      } else {
+        document.getElementById('owner-password-input').value = '';
+        document.getElementById('auth-error-msg').classList.add('hidden');
+        openModal('auth-modal');
+      }
+    }
+
+    function submitOwnerLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('owner-password-input').value.trim();
+      if (entered === profile.password) {
+        isOwnerLoggedIn = true;
+        sessionStorage.setItem('solo_portfolio_owner', 'true');
+        closeModal('auth-modal');
+        updateOwnerUI();
+        showToast('تم تفعيل وضع المالك! يمكنك الآن نشر وتعديل أعمالك');
+      } else {
+        const err = document.getElementById('auth-error-msg');
+        err.textContent = '❌ الرمز السري غير صحيح.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        if (btn.getAttribute('data-cat') === category) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-emerald-800 text-white transition shrink-0 shadow';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#161026] text-purple-200 border border-purple-900/60 hover:border-purple-600 transition shrink-0';
+        }
+      });
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('posts-grid');
+      const emptyState = document.getElementById('empty-state');
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+
+      document.getElementById('total-posts-count').textContent = posts.length;
+
+      const filtered = posts.filter((p) => {
+        const matchesCat = currentFilter === 'all' || p.category === currentFilter;
+        const matchesQuery =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((post) => {
+        const fallbackImg = `https://placehold.co/800x500/1e1035/6ee7b7?text=${encodeURIComponent(post.title)}`;
+        const imgSrc = post.image && post.image.trim() ? post.image : fallbackImg;
+
+        const card = document.createElement('article');
+        card.className = 'card-hover rounded-2xl bg-[#161026]/95 border border-purple-900/60 hover:border-emerald-600/50 overflow-hidden flex flex-col justify-between shadow-xl animate-fade';
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-48 overflow-hidden bg-[#0d0918] cursor-pointer group" onclick="openViewModal('${post.id}')">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+                alt="${escapeHtml(post.title)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#0d0918]/90 border border-emerald-700/50 text-[11px] font-bold text-emerald-300">
+                ${escapeHtml(post.category)}
+              </span>
+            </div>
+
+            <div class="p-5 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] text-purple-300/60">
+                <span>${escapeHtml(post.date || '')}</span>
+              </div>
+              <h3 onclick="openViewModal('${post.id}')" class="font-extrabold text-base sm:text-lg text-white hover:text-purple-300 cursor-pointer transition line-clamp-1">
+                ${escapeHtml(post.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-purple-200/75 leading-relaxed line-clamp-3">
+                ${escapeHtml(post.description)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3.5 border-t border-purple-900/50 flex items-center justify-between gap-2 bg-[#0f0b1c]/80">
+            <button onclick="openViewModal('${post.id}')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition">
+              <span>عرض التفاصيل</span>
+              <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+            </button>
+
+            ${
+              isOwnerLoggedIn
+                ? `<div class="flex items-center gap-1.5">
+                    <button onclick="editPost('${post.id}')" class="p-1.5 rounded-lg bg-purple-950 hover:bg-purple-700 text-purple-200 hover:text-white transition" title="تعديل">
+                      <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="deletePost('${post.id}')" class="p-1.5 rounded-lg bg-purple-950 hover:bg-rose-600 text-purple-200 hover:text-white transition" title="حذف">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>`
+                : post.link
+                ? `<a href="${escapeHtml(post.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-300/80 hover:text-white flex items-center gap-1">
+                    <span>رابط</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>`
+                : ''
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Create / Edit Post Logic
+    function openPostModal() {
+      document.getElementById('post-modal-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i><span>نشر عمل شخصي جديد</span>`;
+      document.getElementById('post-id-input').value = '';
+      document.getElementById('post-title-input').value = '';
+      document.getElementById('post-category-input').value = 'مواقع وتطبيقات';
+      document.getElementById('post-link-input').value = '';
+      document.getElementById('post-image-input').value = '';
+      document.getElementById('post-desc-input').value = '';
+      openModal('post-modal');
+      lucide.createIcons();
+    }
+
+    function editPost(id) {
+      const post = posts.find((p) => p.id === id);
+      if (!post) return;
+      document.getElementById('post-modal-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-purple-400"></i><span>تعديل العمل</span>`;
+      document.getElementById('post-id-input').value = post.id;
+      document.getElementById('post-title-input').value = post.title;
+      document.getElementById('post-category-input').value = post.category;
+      document.getElementById('post-link-input').value = post.link || '';
+      document.getElementById('post-image-input').value = post.image || '';
+      document.getElementById('post-desc-input').value = post.description;
+      openModal('post-modal');
+      lucide.createIcons();
+    }
+
+    function handleLocalImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('post-image-input').value = reader.result;
+        showToast('تم تحميل الصورة بنجاح');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function savePost(e) {
+      e.preventDefault();
+      if (!isOwnerLoggedIn) return;
+
+      const id = document.getElementById('post-id-input').value;
+      const title = document.getElementById('post-title-input').value.trim();
+      const category = document.getElementById('post-category-input').value;
+      const link = document.getElementById('post-link-input').value.trim();
+      const image = document.getElementById('post-image-input').value.trim();
+      const description = document.getElementById('post-desc-input').value.trim();
+
+      const today = new Date().toLocaleDateString('ar-MA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      if (id) {
+        posts = posts.map((p) =>
+          p.id === id ? { ...p, title, category, link, image, description } : p
+        );
+        showToast('تم تحديث العمل بنجاح');
+      } else {
+        posts.unshift({
+          id: 'post_' + Date.now(),
+          title,
+          category,
+          link,
+          image,
+          description,
+          date: today
+        });
+        showToast('تم نشر عملك الجديد بنجاح!');
+      }
+
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      closeModal('post-modal');
+      renderPosts();
+    }
+
+    function deletePost(id) {
+      if (!isOwnerLoggedIn) return;
+      posts = posts.filter((p) => p.id !== id);
+      localStorage.setItem('solo_portfolio_posts', JSON.stringify(posts));
+      renderPosts();
+      showToast('تم حذف العمل من المعرض', 'error');
+    }
+
+    // Profile Settings Logic
+    function openProfileModal() {
+      document.getElementById('prof-name-input').value = profile.name;
+      document.getElementById('prof-role-input').value = profile.role;
+      document.getElementById('prof-bio-input').value = profile.bio;
+      document.getElementById('prof-contact-input').value = profile.contact || '';
+      document.getElementById('prof-pass-input').value = '';
+      openModal('profile-modal');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      if (!isOwnerLoggedIn) return;
+      profile.name = document.getElementById('prof-name-input').value.trim();
+      profile.role = document.getElementById('prof-role-input').value.trim();
+      profile.bio = document.getElementById('prof-bio-input').value.trim();
+      profile.contact = document.getElementById('prof-contact-input').value.trim();
+      const newPass = document.getElementById('prof-pass-input').value.trim();
+      if (newPass) profile.password = newPass;
+
+      localStorage.setItem('solo_portfolio_profile', JSON.stringify(profile));
+      applyProfileUI();
+      closeModal('profile-modal');
+      showToast('تم تحديث بيانات ملفك الشخصي');
+    }
+
+    // Details View Modal
+    function openViewModal(id) {
+      const post = posts.find((p) => p.id === id);
+      if (!post) return;
+      const fallbackImg = `https://placehold.co/800x500/0f172a/38bdf8?text=${encodeURIComponent(post.title)}`;
+      document.getElementById('view-modal-img').src = post.image && post.image.trim() ? post.image : fallbackImg;
+      document.getElementById('view-modal-cat').textContent = post.category;
+      document.getElementById('view-modal-title').textContent = post.title;
+      document.getElementById('view-modal-date').textContent = post.date || '';
+      document.getElementById('view-modal-desc').textContent = post.description;
+
+      const linkBtn = document.getElementById('view-modal-link');
+      if (post.link) {
+        linkBtn.href = post.link;
+        linkBtn.classList.remove('hidden');
+        linkBtn.classList.add('inline-flex');
+      } else {
+        linkBtn.classList.add('hidden');
+        linkBtn.classList.remove('inline-flex');
+      }
+
+      openModal('view-modal');
+      lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
